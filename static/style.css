@@ -1,0 +1,360 @@
+/* =====================================
+   PAGETURNER - MODERN LIBRARY DASHBOARD
+===================================== */
+
+@import url('https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700;800&family=Playfair+Display:wght@600;700&display=swap');
+
+:root {
+    --navy: #17243b;
+    --navy-light: #263650;
+    --cream: #f7f6f2;
+    --white: #ffffff;
+    --text: #202b3c;
+    --muted: #8490a1;
+    --purple: #7665dc;
+    --green: #269b76;
+    --orange: #e9a04b;
+    --border: #e9eaf0;
+}
+
+* {
+    box-sizing: border-box;
+}
+
+body {
+    margin: 0;
+    background: var(--cream);
+    color: var(--text);
+    font-family: 'DM Sans', sans-serif;
+    font-size: 14px;
+}
+
+/* SIDEBAR */
+
+.sidebar {
+    position: fixed;
+    top: 0;
+    left: 0;
+    width: 245px;
+    height: 100vh;
+    padding: 30px 20px;
+    background: var(--navy);
+    color: white;
+    z-index: 10;
+}
+
+.sidebar h1,
+.sidebar h2 {
+    color: white;
+}
+
+.sidebar a {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    padding: 13px 15px;
+    margin: 8px 0;
+    border-radius: 10px;
+    color: #c0c9d8;
+    text-decoration: none;
+    transition: .2s ease;
+}
+
+.sidebar a:hover,
+.sidebar a.active {
+    background: var(--navy-light);
+    color: white;
+}
+
+/* MAIN CONTENT */
+
+.main {
+    margin-left: 245px;
+    padding: 35px 42px;
+    min-height: 100vh;
+}
+
+.main h1,
+.main h2,
+.main h3 {
+    color: var(--text);
+}
+
+.main h1 {
+    font-size: 30px;
+    font-weight: 800;
+    letter-spacing: -1px;
+}
+
+.main p {
+    color: var(--muted);
+    line-height: 1.7;
+}
+
+/* WELCOME BANNER */
+
+.welcome {
+    position: relative;
+    overflow: hidden;
+    padding: 38px;
+    margin: 28px 0;
+    border-radius: 20px;
+    color: white;
+    background: linear-gradient(120deg, #263b59, #465a83);
+    box-shadow: 0 12px 30px rgba(31, 47, 74, .13);
+}
+
+.welcome h1,
+.welcome h2,
+.welcome h3,
+.welcome p {
+    color: white;
+}
+
+.welcome h1 {
+    font-family: 'Playfair Display', serif;
+    font-size: 34px;
+    line-height: 1.3;
+}
+
+.welcome p {
+    color: #d7dfec;
+}
+
+/* STATISTICS */
+
+.stats {
+    display: grid;
+    grid-template-columns: repeat(4, minmax(0, 1fr));
+    gap: 18px;
+    margin: 25px 0 35px;
+}
+
+.stats > div,
+.stat-card {
+    background: white;
+    padding: 23px;
+    border: 1px solid var(--border);
+    border-radius: 16px;
+    box-shadow: 0 5px 18px rgba(30, 40, 60, .035);
+    transition: transform .2s, box-shadow .2s;
+}
+
+.stats > div:hover,
+.stat-card:hover {
+    transform: translateY(-4px);
+    box-shadow: 0 12px 25px rgba(30, 40, 60, .08);
+}
+
+.stats h2,
+.stats h3 {
+    margin: 12px 0 5px;
+    font-size: 30px;
+    font-weight: 800;
+}
+
+.stats p {
+    margin: 0;
+    font-size: 12px;
+    font-weight: 600;
+    text-transform: uppercase;
+    letter-spacing: .7px;
+}
+
+/* BOOK CATALOG */
+
+.catalog {
+    padding: 26px;
+    margin-top: 25px;
+    background: white;
+    border: 1px solid var(--border);
+    border-radius: 18px;
+    box-shadow: 0 5px 20px rgba(30, 40, 60, .04);
+}
+
+.catalog h2 {
+    font-size: 22px;
+    margin-top: 5px;
+}
+
+.catalog table {
+    width: 100%;
+    border-collapse: collapse;
+    margin-top: 22px;
+}
+
+.catalog th {
+    padding: 16px 13px;
+    text-align: left;
+    background: #f7f8fb;
+    color: #7e899b;
+    font-size: 11px;
+    letter-spacing: .8px;
+    font-weight: 700;
+}
+
+.catalog td {
+    padding: 17px 13px;
+    border-bottom: 1px solid #eef0f4;
+    color: #435066;
+}
+
+.catalog tr:hover td {
+    background: #fafaff;
+}
+
+/* INPUTS */
+
+input,
+select,
+textarea {
+    width: 100%;
+    padding: 12px 14px;
+    border: 1px solid #dfe3eb;
+    border-radius: 9px;
+    background: white;
+    color: var(--text);
+    font-family: inherit;
+    font-size: 14px;
+    outline: none;
+    transition: .2s;
+}
+
+input:focus,
+select:focus,
+textarea:focus {
+    border-color: var(--purple);
+    box-shadow: 0 0 0 3px rgba(118, 101, 220, .12);
+}
+
+label {
+    display: block;
+    margin: 15px 0 7px;
+    color: #4d596c;
+    font-weight: 600;
+}
+
+/* BUTTONS */
+
+button,
+.primary,
+.action {
+    border: none;
+    border-radius: 9px;
+    padding: 11px 17px;
+    font-family: inherit;
+    font-weight: 700;
+    cursor: pointer;
+    transition: .2s ease;
+}
+
+button:hover,
+.primary:hover,
+.action:hover {
+    transform: translateY(-2px);
+    filter: brightness(.96);
+}
+
+.primary {
+    background: var(--purple);
+    color: white;
+    box-shadow: 0 5px 12px rgba(118, 101, 220, .18);
+}
+
+.action {
+    background: #eef0ff;
+    color: #6655c9;
+    margin: 2px;
+}
+
+/* MODAL */
+
+.modal {
+    display: none;
+    position: fixed;
+    inset: 0;
+    z-index: 100;
+    align-items: center;
+    justify-content: center;
+    padding: 20px;
+    background: rgba(18, 29, 48, .55);
+    backdrop-filter: blur(5px);
+}
+
+.modal.show {
+    display: flex;
+}
+
+.modal > div,
+.modal-content {
+    width: 100%;
+    max-width: 500px;
+    max-height: 90vh;
+    overflow-y: auto;
+    padding: 30px;
+    border-radius: 18px;
+    background: white;
+    box-shadow: 0 20px 60px rgba(0, 0, 0, .18);
+}
+
+#error {
+    color: #d94b4b;
+    font-size: 13px;
+}
+
+/* RESPONSIVE DESIGN */
+
+@media (max-width: 1000px) {
+    .stats {
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+    }
+
+    .main {
+        padding: 25px;
+    }
+}
+
+@media (max-width: 700px) {
+    .sidebar {
+        position: relative;
+        width: 100%;
+        height: auto;
+    }
+
+    .main {
+        margin-left: 0;
+        padding: 18px;
+    }
+
+    .welcome {
+        padding: 25px;
+    }
+
+    .welcome h1 {
+        font-size: 26px;
+    }
+
+    .stats {
+        grid-template-columns: 1fr 1fr;
+        gap: 10px;
+    }
+
+    .stats > div {
+        padding: 15px;
+    }
+
+    .catalog {
+        overflow-x: auto;
+        padding: 15px;
+    }
+
+    .catalog table {
+        min-width: 650px;
+    }
+}
+
+@media (max-width: 400px) {
+    .stats {
+        grid-template-columns: 1fr;
+    }
+}

@@ -1,0 +1,126 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>PageTurner Library</title>
+    <link rel="stylesheet" href="/static/style.css">
+</head>
+<body>
+
+<aside class="sidebar">
+    <h2>📚 PageTurner</h2>
+    <p class="side-label">WORKSPACE</p>
+    <a class="active" href="/">▦ Overview</a>
+    <a href="#catalog">▤ Book Catalog</a>
+    <a href="#catalog">↗ Circulation</a>
+    <div class="sidebar-bottom">
+        <h4>Library Admin</h4>
+        <p>Manage your collection with ease.</p>
+        <a href="/docs" target="_blank">API Documentation ↗</a>
+    </div>
+</aside>
+
+<main class="main">
+    <header>
+        <span>Workspace / Overview</span>
+        <span id="date"></span>
+    </header>
+
+    <section class="welcome">
+        <div>
+            <p class="eyebrow">YOUR LIBRARY AT A GLANCE</p>
+            <h1>A room without books<br>
+                is like a <em>body without a soul.</em>
+            </h1>
+            <p>Here's what's happening in your library today.</p>
+        </div>
+        <button class="primary" onclick="openForm()">+ Add New Book</button>
+    </section>
+
+    <section class="stats">
+        <div class="stat">
+            <span>Total Titles</span>
+            <h2 id="titles">0</h2>
+        </div>
+        <div class="stat">
+            <span>Total Copies</span>
+            <h2 id="copies">0</h2>
+        </div>
+        <div class="stat">
+            <span>Available Now</span>
+            <h2 id="available">0</h2>
+        </div>
+        <div class="stat">
+            <span>Currently Borrowed</span>
+            <h2 id="borrowed">0</h2>
+        </div>
+    </section>
+
+    <section class="catalog" id="catalog">
+        <div class="section-head">
+            <div>
+                <p class="eyebrow">YOUR COLLECTION</p>
+                <h2>Book Catalog <span id="count">0</span></h2>
+            </div>
+            <button class="refresh" onclick="loadAll()">↻ Refresh</button>
+        </div>
+
+        <div class="toolbar">
+            <input id="search" placeholder="Search title, author or ISBN..."
+                   oninput="loadBooks()">
+            <select id="category" onchange="loadBooks()">
+                <option value="All">All Categories</option>
+            </select>
+        </div>
+
+        <div class="table-wrap">
+            <table>
+                <thead>
+                    <tr>
+                        <th>BOOK DETAILS</th>
+                        <th>CATEGORY</th>
+                        <th>ISBN</th>
+                        <th>AVAILABILITY</th>
+                        <th>ACTIONS</th>
+                    </tr>
+                </thead>
+                <tbody id="bookRows"></tbody>
+            </table>
+        </div>
+    </section>
+</main>
+
+<div class="modal" id="bookModal">
+    <div class="modal-content">
+        <button class="close" onclick="closeForm()">×</button>
+        <h2 id="formTitle">Add a New Book</h2>
+
+        <form id="bookForm">
+            <input type="hidden" id="bookId">
+
+            <label>Book Title</label>
+            <input id="title" required maxlength="150">
+
+            <label>Author</label>
+            <input id="author" required maxlength="120">
+
+            <label>Category</label>
+            <input id="bookCategory" required maxlength="60">
+
+            <label>ISBN (optional)</label>
+            <input id="isbn">
+
+            <label>Total Copies</label>
+            <input id="totalCopies" type="number" min="1" value="1" required>
+
+            <p id="error"></p>
+            <button class="primary" type="submit">Save Book</button>
+        </form>
+    </div>
+</div>
+
+<script src="/static/app.js"></script>
+</body>
+</html>
